@@ -13,8 +13,8 @@
 
 ## Project Structure
   QA-Engineer-API-Assessment---Faizan-Shaikh
-  ├── README.md
-  └── QA Engineer API Assessment - [Faizan Shaikh].postman_collection.json
+   - README.md
+   - QA Engineer API Assessment - [Faizan Shaikh].postman_collection.json
 
 ## Test Scenarios
 
