@@ -6,7 +6,7 @@
   This collection demonstrates:
   
   1. **Creating a new user** via `POST /users` endpoint.
-  2. **Validating the user's ID** is numeric.
+  2. **Validating the user's `id`** is numeric.
   3. **Ensuring the user creation response status is 201 (Created)**.
   4. **Generating a unique email address** using a dynamic pre-request script.
   5. **Validating the `status` field** of the first user returned by `GET /users` is either `"active"` or `"inactive"`.
