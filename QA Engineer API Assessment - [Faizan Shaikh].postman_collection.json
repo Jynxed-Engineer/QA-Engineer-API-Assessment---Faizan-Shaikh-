@@ -1,0 +1,157 @@
+{
+	"info": {
+		"_postman_id": "40939bf6-e31b-47aa-ab65-c18b6ded53c3",
+		"name": "QA Engineer API Assessment - [Faizan Shaikh]",
+		"description": "We are performing the below test scenarios\n\n1. Creating a new employee entry and verifying the id returned is in numerical format\n    \n2. Verify status for first entry is only either \"active\" or \"inactive\"",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47387598",
+		"_collection_link": "https://shaikh4faizan2000-740575.postman.co/workspace/shaikh-faizan's-Workspace~4cfe26e8-5ea5-4cb5-8c65-9b48eb03129e/collection/47387598-40939bf6-e31b-47aa-ab65-c18b6ded53c3?action=share&source=collection_link&creator=47387598"
+	},
+	"item": [
+		{
+			"name": "Create and Validate id",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// Generate a random number (e.g., 6 digits)\r",
+							"const randomNumber = Math.floor(100000 + Math.random() * 900000); // ensures 6-digit number\r",
+							"\r",
+							"// Construct the email address\r",
+							"const email = `ram.singh.${randomNumber}@testdomain.com`;\r",
+							"\r",
+							"// Set the email as a collection variable\r",
+							"pm.collectionVariables.set(\"email\", email);\r",
+							"\r",
+							"// Optional: Log for debugging\r",
+							"console.log(\"Generated Email:\", email);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//Verify the status code is 201 (Created)\r",
+							"pm.test(\"Response status code should be 201 - Created\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"//Verify that 'id' is present and is a number\r",
+							"pm.test(\"Response contains numeric 'id'\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property(\"id\");\r",
+							"    pm.expect(jsonData.id, \"'id' should be of type number\").to.be.a(\"number\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"status\":\"active\",\r\n    \"name\":\"Trilokssesh Talwar\",\r\n    \"email\": \"{{email}}\",\r\n    \"gender\":\"male\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}",
+					"host": [
+						"{{url}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Validating status",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"First user's status is 'active' or 'inactive'\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"\r",
+							"    // Assert the response contains at least one user\r",
+							"    pm.expect(responseData.length, \"No users returned in response\").to.be.above(0);\r",
+							"\r",
+							"    const firstUser = responseData[0];\r",
+							"    const allowedStatuses = [\"active\", \"inactive\"];\r",
+							"\r",
+							"    pm.expect(firstUser).to.have.property(\"status\");\r",
+							"    pm.expect(allowedStatuses, `Unexpected status: ${firstUser.status}`).to.include(firstUser.status);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}",
+					"host": [
+						"{{url}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "53d9ed5dbcd25ba17d8a5af2d3db0034f65d06fbd5a5d17b09dd5da98d8afd6d",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "email",
+			"value": ""
+		}
+	]
+}
